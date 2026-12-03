@@ -5,6 +5,7 @@ import com.google.cloud.tools.jib.gradle.JibTask
 import common.*
 import org.gradle.internal.os.OperatingSystem
 import org.gradle.kotlin.dsl.*
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.*
 import org.jetbrains.kotlin.gradle.targets.js.npm.*
 import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.*
@@ -29,6 +30,8 @@ plugins {
 
 kotlin {
   jvmToolchain { configureJvmToolchain(project) }
+  returnValueCheckerMode = ReturnValueCheckerMode.Full
+  returnValueCheckerModeForTests = ReturnValueCheckerMode.Disabled
   compilerOptions { configureKotlinCommon(project) }
   applyDefaultHierarchyTemplate()
 
@@ -195,10 +198,6 @@ tasks {
 
 // var npmEnabled: String? by rootProject.extra
 plugins.withType<NodeJsPlugin> {
-  the<NodeJsEnvSpec>().apply {
-    download = true
-    // version = libs.versions.nodejs.version.get()
-  }
   rootProject.the<NpmExtension>().apply {
     lockFileDirectory = project.rootDir.resolve("gradle/kotlin-js-store")
     packageLockMismatchReport = LockFileMismatchReport.WARNING
@@ -206,8 +205,6 @@ plugins.withType<NodeJsPlugin> {
 }
 
 plugins.withType<WasmNodeJsPlugin> {
-  the<WasmNodeJsEnvSpec>().apply { download = true }
-
   rootProject.the<WasmNpmExtension>().apply {
     lockFileDirectory = project.rootDir.resolve("gradle/kotlin-js-store/wasm")
     packageLockMismatchReport = LockFileMismatchReport.WARNING

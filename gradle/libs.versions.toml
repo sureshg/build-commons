@@ -1,11 +1,11 @@
 [versions]
 java                           = "28"
 kotlin                         = "2.5.0"
-kotlin-ksp                     = "2.3.14"
+kotlin-ksp                     = "2.3.15"
 kotlin-jvmtarget               = "21"
 kotlin-dsl-jvmtarget           = "21"
-kotlin-api-version             = "2.4"
-kotlin-lang-version            = "2.4"
+kotlin-api-version             = "2.5"
+kotlin-lang-version            = "2.5"
 gradle                         = "9.9.3"
 java-vendor                    = "Oracle"
 java-jvmargs                   = "--enable-preview"
@@ -42,7 +42,7 @@ kotlinx-schema                 = "0.6.0"
 kotlinx-reflect-lite           = "1.2.0-RC"
 kotlin-lincheck                = "4.0"
 kotlin-wrappers                = "2026.11.5"
-kotlin-redacted                = "1.18.0"
+kotlin-redacted                = "1.19.0"
 kotlin-serviceloader           = "0.0.24"
 kotlinx-multik                 = "0.3.1"
 kstats                         = "0.5.0"
@@ -108,7 +108,7 @@ koin-plugin                    = "1.2.3"
 metro                          = "0.4.0"
 kotest                         = "6.2.7"
 mockk                          = "1.14.13"
-mokkery                        = "3.6.0"
+mokkery                        = "3.7.0"
 mokksy                         = "0.11.0"
 wiremock                       = "4.0.0-beta.44"
 wiremock-kotlin                = "2.1.1"
@@ -275,7 +275,7 @@ buildkonfig                    = "0.24.1"
 gmazzo-buildconfig             = "6.1.2"
 modulegraph                    = "0.15.0"
 exposed-plugin                 = "0.2.1"
-jib-plugin                     = "3.5.4"
+jib-plugin                     = "3.5.5"
 jib-nativeimage-extn           = "0.1.0"
 tomlj                          = "2.2.0"
 animalsniffer                  = "2.0.1"
@@ -292,7 +292,6 @@ typesafe-conventions           = "0.12.2"
 repo-mvn-central               = "https://repo.maven.apache.org/maven2/"
 repo-mvn-snapshot              = "https://central.sonatype.com/repository/maven-snapshots/"
 repo-mvn-kotlindev             = "https://redirector.kotlinlang.org/maven/dev/"
-repo-nodejs                    = "https://nodejs.org/dist/"
 
 [libraries]
 kotlin-bom                           = { module = "org.jetbrains.kotlin:kotlin-bom"                                 , version.ref = "kotlin"}
@@ -807,6 +806,7 @@ otel-agent-extn                      = ["otel-instr-api",
 [plugins]
 kotlin-multiplatform                 = { id = "org.jetbrains.kotlin.multiplatform"                             , version.ref = "kotlin"}
 kotlin-jvm                           = { id = "org.jetbrains.kotlin.jvm"                                       , version.ref = "kotlin"}
+kotlin-ecosystem                     = { id = "org.jetbrains.kotlin.ecosystem"                                 , version.ref = "kotlin"}
 kotlinx-serialization                = { id = "org.jetbrains.kotlin.plugin.serialization"                      , version.ref = "kotlin"}
 kotlin-powerassert                   = { id = "org.jetbrains.kotlin.plugin.power-assert"                       , version.ref = "kotlin"}
 kotlin-allopen                       = { id = "org.jetbrains.kotlin.plugin.allopen"                            , version.ref = "kotlin"}

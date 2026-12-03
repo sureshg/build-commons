@@ -5,6 +5,7 @@ import common.GithubAction
 import org.gradle.api.JavaVersion.VERSION_21
 import org.gradle.kotlin.dsl.*
 import org.gradle.toolchains.foojay.FoojayToolchainResolver
+import org.jetbrains.kotlin.gradle.ExperimentalNodeJsToolchainDsl
 import org.tomlj.*
 
 val versionCatalog: TomlTable? by lazy {
@@ -47,6 +48,7 @@ pluginManagement {
 plugins {
   id("com.gradle.develocity")
   id("org.gradle.toolchains.foojay-resolver")
+  id("org.jetbrains.kotlin.ecosystem")
   id("org.jetbrains.kotlinx.kover.aggregation")
   id("com.javiersc.semver")
   id("io.github.ben-manes.versions.settings")
@@ -62,8 +64,7 @@ dependencyResolutionManagement {
     mavenSnapshot()
   }
 
-  // Enable back after the KMP Node.js repo fix.
-  // repositoriesMode = RepositoriesMode.PREFER_SETTINGS
+  repositoriesMode = RepositoriesMode.PREFER_SETTINGS
 
   // versionCatalogs {
   //   create("ktorLibs") {
@@ -77,6 +78,17 @@ toolchainManagement {
   jvm {
     javaRepositories {
       repository("foojay") { resolverClass = FoojayToolchainResolver::class.java }
+    }
+  }
+}
+
+kotlin {
+  @OptIn(ExperimentalNodeJsToolchainDsl::class)
+  toolchainManagement {
+    nodeJs {
+      toolchainService {
+        // Downloads Node.js over HTTPS into ~/.kotlin/toolchains/nodejs
+      }
     }
   }
 }
@@ -135,22 +147,6 @@ fun RepositoryHandler.googleAndroid() {
       includeGroupAndSubgroups("com.android")
       includeGroupAndSubgroups("com.google")
     }
-  }
-}
-
-fun RepositoryHandler.nodeJS() {
-  exclusiveContent {
-    forRepository {
-      ivy(versionCatalog?.getString("repo-nodejs").orEmpty()) {
-        name = "Node Distributions at $url"
-        patternLayout {
-          artifact("v[revision]/[artifact](-v[revision]-[classifier]).[ext]")
-        }
-        metadataSources { artifact() }
-        content { includeModule("org.nodejs", "node") }
-      }
-    }
-    filter { includeGroup("org.nodejs") }
   }
 }
 

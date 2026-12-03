@@ -5,6 +5,7 @@ import java.io.*
 import java.util.spi.ToolProvider
 import org.gradle.internal.os.OperatingSystem
 import org.gradle.kotlin.dsl.*
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import tasks.*
 
 plugins {
@@ -43,6 +44,8 @@ java {
 
 kotlin {
   jvmToolchain { configureJvmToolchain(project) }
+  returnValueCheckerMode = ReturnValueCheckerMode.Full
+  returnValueCheckerModeForTests = ReturnValueCheckerMode.Disabled
   compilerOptions {
     configureKotlinCommon(project)
     configureKotlinJvm(project)

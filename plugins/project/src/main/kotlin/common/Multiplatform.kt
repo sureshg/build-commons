@@ -4,6 +4,7 @@ import org.gradle.api.Project
 import org.gradle.api.file.DuplicatesStrategy
 import org.gradle.kotlin.dsl.*
 import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
@@ -74,7 +75,7 @@ fun KotlinMultiplatformExtension.jvmTarget(project: Project) =
       }
     }
 
-fun KotlinJsTargetDsl.webConfig(project: Project, useNewTestDsl: Boolean = true) =
+fun KotlinJsTargetDsl.webConfig(project: Project) =
     with(project) {
       browser {
         commonWebpackConfig {
@@ -84,19 +85,10 @@ fun KotlinJsTargetDsl.webConfig(project: Project, useNewTestDsl: Boolean = true)
           // sourceMaps = true
         }
 
-        if (useNewTestDsl) {
-          @OptIn(ExperimentalJsTestDsl::class)
-          test {
-            headless = runsOnCI
-            chromium()
-          }
-        } else {
-          // The new test {} DSL doesn't support wasmJs yet
-          testTask {
-            enabled = true
-            testLogging { configureLogEvents() }
-            useKarma { useChromeHeadless() }
-          }
+        @OptIn(ExperimentalJsTestDsl::class)
+        test {
+          headless = runsOnCI
+          chromium()
         }
 
         // distribution { outputDirectory = file("$projectDir/docs") }
@@ -118,7 +110,7 @@ fun KotlinMultiplatformExtension.webDeps(project: Project) =
           dependencies {
             api(libs.ktor.client.js)
             api(libs.kotlinx.browser)
-            // api(npm("@js-joda/timezone", libs.versions.npm.jsjoda.tz.get()))
+            // npm("@js-joda/timezone", libs.versions.npm.jsjoda.tz)
           }
           // kotlin.srcDir("src/main/kotlin")
           // resources.srcDir("src/main/resources")
@@ -132,14 +124,15 @@ fun KotlinMultiplatformExtension.jsTarget(project: Project) {
 }
 
 fun KotlinMultiplatformExtension.wasmJsTarget(project: Project) {
-  wasmJs { webConfig(project, useNewTestDsl = false) }
+  wasmJs { webConfig(project) }
   webDeps(project)
 }
 
+@OptIn(ExperimentalWasmDsl::class)
 fun KotlinMultiplatformExtension.wasmWasiTarget(project: Project) =
     with(project) {
       wasmWasi {
-        nodejs()
+        wasmtime()
         if (isSharedProject.not()) {
           binaries
               .executable()

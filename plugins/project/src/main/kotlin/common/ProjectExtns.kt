@@ -411,10 +411,9 @@ fun KotlinCommonCompilerOptions.configureKotlinCommon(project: Project) =
       freeCompilerArgs.addAll(
           "-Xexpect-actual-classes",
           "-Xreport-all-warnings",
-          "-Xreturn-value-checker=check",
           "-Xcontext-sensitive-resolution",
-          "-Xname-based-destructuring=complete",
           "-Xcollection-literals",
+          "-Xstrict-equality-for-structural-classes",
           // "-Xskip-prerelease-check",
           // "-Xsuppress-version-warnings",
           // "-P",
@@ -553,9 +552,9 @@ fun TestLoggingContainer.configureLogEvents() {
 }
 
 fun KotlinJsCompilerOptions.configureKotlinJs() {
-  target = "es2015"
+  target = "es2020"
   moduleKind = JsModuleKind.MODULE_ES
-  freeCompilerArgs.addAll("-Xgenerate-dts")
+  freeCompilerArgs.addAll("-Xgenerate-dts", "-Xexport-kdoc")
   optIn.addAll("kotlin.js.ExperimentalJsExport", "kotlin.js.ExperimentalWasmJsInterop")
   // sourceMap = true
   // sourceMapEmbedSources = "always"
