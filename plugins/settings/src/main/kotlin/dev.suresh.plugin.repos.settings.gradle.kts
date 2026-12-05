@@ -64,7 +64,8 @@ dependencyResolutionManagement {
     mavenSnapshot()
   }
 
-  repositoriesMode = RepositoriesMode.PREFER_SETTINGS
+  // Enable back after the KMP Node.js repo fix.
+  // repositoriesMode = RepositoriesMode.PREFER_SETTINGS
 
   // versionCatalogs {
   //   create("ktorLibs") {
