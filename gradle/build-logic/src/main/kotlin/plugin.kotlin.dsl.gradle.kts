@@ -29,7 +29,6 @@ kotlin {
         "kotlin.io.encoding.ExperimentalEncodingApi",
         "kotlinx.coroutines.ExperimentalCoroutinesApi",
         "kotlinx.serialization.ExperimentalSerializationApi",
-        "org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation",
     )
   }
 

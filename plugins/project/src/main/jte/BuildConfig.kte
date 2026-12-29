@@ -20,6 +20,7 @@
 
 import kotlin.time.*
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 
 data object ${className} {
@@ -28,7 +29,7 @@ data object ${className} {
 
    val buildTimeUTC = Instant.fromEpochMilliseconds(buildTimeEpochMillis).toLocalDateTime(TimeZone.UTC)
 
-   val buildTimeLocal = Instant.fromEpochMilliseconds(buildTimeEpochMillis).toLocalDateTime(TimeZone.currentSystemDefault())
+   val buildTimeLocal = Instant.fromEpochMilliseconds(buildTimeEpochMillis).toLocalDateTime(TimeZoneContext.System.currentTimeZone())
 
    object Host {
          const val user = "${sysProp("user.name")}"

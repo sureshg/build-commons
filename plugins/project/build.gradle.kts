@@ -70,7 +70,7 @@ gradlePlugin {
 dependencies {
   implementation(project(":plugins:shared"))
   implementation(libs.zip.prefixer)
-  implementation(libs.jte.runtime)
+  implementation(libs.jte.models.runtime)
   jteGenerate(libs.jte.models)
   // External plugins deps to use in precompiled script plugins
   // implementation(platform(libs.kotlin.bom))
