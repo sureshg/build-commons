@@ -12,6 +12,8 @@ plugins {
 val muslEnabled = gradleBooleanProp("musl")
 val quickBuildEnabled = gradleBooleanProp("quick")
 val agentEnabled = gradleBooleanProp("agent")
+val monitoringEnabled = gradleBooleanProp("monitoring")
+val sizeOptEnabled = gradleBooleanProp("sizeOpt")
 
 // val semverExtn = extensions.getByType<SemverExtension>()
 
@@ -27,30 +29,29 @@ graalvmNative {
       add("--enable-preview")
       add("--enable-native-access=ALL-UNNAMED")
       add("--future-defaults=all")
-      add("-H:MaxHeapSize=64m")
-      add("-H:+UnlockExperimentalVMOptions")
-      add("-H:+ReportExceptionStackTraces")
-      add("-O3")
+      add(if (sizeOptEnabled.get()) "-Os" else "-O3")
 
       // add("-Werror")
+      // add("-H:+StrictRuntimeJavaOptions")
       // add("-H:+RuntimeClassLoading")
       // add("-H:+GraalJITCompileAtRuntime")
       // add("-H:+AddAllCharsets")
       // add("-H:+IncludeAllLocales")
       // add("-H:+IncludeAllTimeZones")
-      // add("-H:IncludeResources=.*(message\\.txt|\\app.properties)\$")
       // add("--features=graal.aot.RuntimeFeature")
       // add("--initialize-at-build-time=kotlinx,kotlin,org.slf4j")
       // add("-EBUILD_NUMBER=${project.version}")
       // add("-ECOMMIT_HASH=${semverExtn.commits.get().first().hash}")
 
-      val monOpts = buildString {
-        append("heapdump,jfr,jvmstat,threaddump,nmt")
-        if (Platform.isUnix) {
-          append(",jcmd")
+      if (monitoringEnabled.get()) {
+        val monOpts = buildString {
+          append("heapdump,jfr,jvmstat,threaddump,nmt")
+          if (Platform.isUnix) {
+            append(",jcmd")
+          }
         }
+        add("--enable-monitoring=$monOpts")
       }
-      add("--enable-monitoring=$monOpts")
 
       if (Platform.isLinux) {
         when {
@@ -63,13 +64,14 @@ graalvmNative {
         }
       }
 
-      // Use the compatibility mode when build image on GitHub Actions.
-      when (GithubAction.isEnabled) {
-        true -> add("-march=compatibility")
-        else -> add("-march=native")
+      // On CI, rely on GraalVM 25.7+ default CPU targets (haswell, armv8.1-a+aes, apple-m1).
+      if (!GithubAction.isEnabled) {
+        add("-march=native")
       }
 
       if (debugEnabled) {
+        add("-H:+UnlockExperimentalVMOptions")
+        add("-H:+ReportExceptionStackTraces")
         add("-H:+TraceNativeToolUsage")
         add("-H:+TraceSecurityServices")
         // add("--debug-attach")
